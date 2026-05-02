@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Library</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar{
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .top-buttons{
+            text-align:right;
+            padding:20px 10%;
+        }
+
+        .login-btn{
+            background:#2c3e50;
+            color:white;
+            padding:10px 20px;
+            text-decoration:none;
+            border-radius:5px;
+            margin-left:10px;
+        }
+
+        .container{
+            width: 80%;
+            margin: auto;
+            margin-top: 20px;
+        }
+
+        .book-card{
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .book-title{
+            font-size: 24px;
+            color: #2c3e50;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .book-info{
+            margin-top: 10px;
+            font-size: 18px;
+            color: #555;
+        }
+
+        .book-image{
+            border-radius:10px;
+            margin-top:15px;
+            object-fit:cover;
+        }
+
+        footer{
+            background-color:#2c3e50;
+            color:white;
+            text-align:center;
+            padding:30px;
+            margin-top:50px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="navbar">
+        📚 Online Library Management System
+    </div>
+
+    <div class="top-buttons">
+
+        <a href="/issued_books/"
+           class="login-btn"
+           style="background-color:green;">
+
+            Issued Books
+
+        </a>
+
+        {% if user.is_authenticated %}
+
+            <span style="
+                    margin-right:20px;
+                    font-size:18px;
+                    font-weight:bold;
+                 ">
+
+                Welcome, {{ user.username }}
+
+            </span>
+
+            <a href="/accounts/logout/"
+               class="login-btn"
+               style="background-color:red;">
+
+                Logout
+
+            </a>
+
+        {% else %}
+
+            <a href="/accounts/login/"
+               class="login-btn">
+
+                Login
+
+            </a>
+
+        {% endif %}
+
+    </div>
+
+    <div class="container">
+
+        <form method="GET">
+
+            <input type="text"
+                   name="q"
+                   placeholder="Search books..."
+                   style="
+                        width:70%;
+                        padding:12px;
+                        border-radius:8px;
+                        border:1px solid gray;
+                   ">
+
+            <button type="submit"
+                    style="
+                        padding:12px 20px;
+                        background-color:#2c3e50;
+                        color:white;
+                        border:none;
+                        border-radius:8px;
+                    ">
+
+                Search
+
+            </button>
+
+        </form>
+
+        <br><br>
+
+        {% for book in books %}
+
+        <div class="book-card">
+
+            {% if book.image %}
+
+            <img src="{{ book.image.url }}"
+                 width="150"
+                 height="200"
+                 class="book-image">
+
+            {% endif %}
+
+            <div class="book-title">
+                {{ book.title }}
+            </div>
+
+            <div class="book-info">
+                Author: {{ book.author }}
+            </div>
+
+            <div class="book-info">
+                ISBN: {{ book.isbn }}
+            </div>
+
+            <div class="book-info">
+                Quantity Available: {{ book.quantity }}
+            </div>
+
+            <br>
+
+            {% if user.is_authenticated %}
+
+                {% if book.quantity > 0 %}
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <input type="hidden"
+                           name="book_id"
+                           value="{{ book.id }}">
+
+                    <input type="text"
+                           name="student_name"
+                           placeholder="Enter Student Name"
+                           required
+                           style="
+                                padding:10px;
+                                width:60%;
+                                border-radius:5px;
+                                border:1px solid gray;
+                           ">
+
+                    <br><br>
+
+                    <button type="submit"
+                            style="
+                                background-color:green;
+                                color:white;
+                                padding:10px 20px;
+                                border:none;
+                                border-radius:5px;
+                                cursor:pointer;
+                            ">
+
+                        Issue Book
+
+                    </button>
+
+                </form>
+
+                {% else %}
+
+                <div style="
+                        color:red;
+                        font-size:18px;
+                        font-weight:bold;
+                        margin-top:10px;
+                     ">
+
+                    Out of Stock
+
+                </div>
+
+                {% endif %}
+
+            {% else %}
+
+            <div style="
+                    margin-top:15px;
+                    color:#2c3e50;
+                    font-weight:bold;
+                 ">
+
+                Login to issue books
+
+            </div>
+
+            {% endif %}
+
+            <br>
+
+            <form action="/return_book/{{ book.id }}/"
+                  method="POST">
+
+                {% csrf_token %}
+
+                <button type="submit"
+                        style="
+                            background-color:red;
+                            color:white;
+                            padding:10px 20px;
+                            border:none;
+                            border-radius:5px;
+                            cursor:pointer;
+                        ">
+
+                    Return Book
+
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <footer>
+
+        <h2>About This Project</h2>
+
+        <p style="
+                width:70%;
+                margin:auto;
+                line-height:1.8;
+                font-size:17px;
+          ">
+
+            This Online Library Management System was developed using
+            Django, HTML, CSS, and SQLite database.
+            The system allows users to search, issue, and return books,
+            while administrators can manage books and user records
+            through the Django admin panel.
+
+        </p>
+
+        <br>
+
+        <p>
+            © 2026 Online Library Management System
+        </p>
+
+    </footer>
+
+</body>
+</html>
