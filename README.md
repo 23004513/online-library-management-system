@@ -1,29 +1,49 @@
 # 📚 Online Library Management System
 
-A Full Stack Web Application developed using **Django** to efficiently manage library operations. The system allows librarians to maintain books, manage users, issue and return books, and keep records in an organized manner.
+A Full Stack Library Management System developed using **Django** that helps manage books efficiently. The application allows users to search, issue, return, and add books through a simple and user-friendly interface.
 
 ---
 
 ## 🚀 Features
 
-- 📖 Add, Update and Delete Books
-- 👨‍🎓 Student Management
-- 🔐 User Authentication
-- 📚 Book Issue & Return
+- 📖 View Available Books
+- ➕ Add New Books
 - 🔍 Search Books
-- 💾 Database Management
-- 🎨 Responsive User Interface
+- 📚 Issue Books
+- 🔄 Return Books
+- 📋 View Issued Books
+- 🔐 User Authentication (Login/Logout)
+- 🖼️ Book Cover Image Upload
+- 💾 SQLite Database Integration
 
 ---
 
-## 🛠 Tech Stack
+## 🛠️ Tech Stack
 
 - Python
 - Django
 - HTML
 - CSS
-- JavaScript
 - SQLite
+
+---
+
+## 📸 Screenshots
+
+### 🏠 Home Page
+![Home](screenshots/home.png)
+
+### 🔐 Login Page
+![Login](screenshots/login.png)
+
+### 👤 Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### ➕ Add Book
+![Add Book](screenshots/add-book.png)
+
+### 📚 Issued Books
+![Issued Books](screenshots/issued-books.png)
 
 ---
 
@@ -35,6 +55,7 @@ online-library-management-system
 ├── library/
 ├── library_management/
 ├── media/
+├── screenshots/
 ├── db.sqlite3
 ├── manage.py
 └── requirements.txt
@@ -50,7 +71,7 @@ Clone the repository
 git clone https://github.com/23004513/online-library-management-system.git
 ```
 
-Move to the project folder
+Go to the project folder
 
 ```bash
 cd online-library-management-system
@@ -68,7 +89,7 @@ Run the server
 python manage.py runserver
 ```
 
-Open in browser
+Open your browser and visit
 
 ```
 http://127.0.0.1:8000/
@@ -76,13 +97,14 @@ http://127.0.0.1:8000/
 
 ---
 
-## 📈 Future Enhancements
+## 🌱 Future Enhancements
 
-- Barcode Scanner Integration
-- Email Notifications
-- Fine Calculation
-- Dashboard Analytics
-- Cloud Database Support
+- ✏️ Edit Books
+- 🗑️ Delete Books
+- 📧 Email Notifications
+- 📊 Dashboard Analytics
+- 💰 Fine Calculation
+- ☁️ Cloud Database Support
 
 ---
 
