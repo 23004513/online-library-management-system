@@ -113,4 +113,4 @@ http://127.0.0.1:8000/
 **Navya Sree**
 
 - GitHub: https://github.com/23004513
-- LinkedIn: https://www.linkedin.com/in/nuthalapati-navya-sree-bb2268383
+- LinkedIn: https://www.linkedin.com/in/nuthalapatinavyasree
